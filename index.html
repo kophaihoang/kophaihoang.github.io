@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Lê Việt Hoàng — Portfolio</title>
-<meta name="description" content="Lê Việt Hoàng, sinh viên năm cuối Hệ thống thông tin quản lý. Các dự án làm cùng AI: công cụ làm video, chatbot bán hàng, quy trình tự động trên n8n." />
+<meta name="description" content="Lê Việt Hoàng, sinh viên năm cuối Hệ thống thông tin quản lý. Các dự án làm cùng AI: hệ thống quản lý KOC, xưởng sản xuất video, chatbot bán hàng và quy trình tự động trên n8n." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cstyle%3E.f%7Bfill:%23F4F4F6%7D@media(prefers-color-scheme:light)%7B.f%7Bfill:%2318181B%7D%7D%3C/style%3E%3Crect class='f' x='7' y='1' width='2' height='3'/%3E%3Crect class='f' x='7' y='12' width='2' height='3'/%3E%3Crect class='f' x='1' y='7' width='3' height='2'/%3E%3Crect class='f' x='12' y='7' width='3' height='2'/%3E%3Crect class='f' x='5' y='4' width='2' height='2'/%3E%3Crect class='f' x='9' y='4' width='2' height='2'/%3E%3Crect class='f' x='4' y='5' width='2' height='2'/%3E%3Crect class='f' x='10' y='5' width='2' height='2'/%3E%3Crect class='f' x='4' y='9' width='2' height='2'/%3E%3Crect class='f' x='10' y='9' width='2' height='2'/%3E%3Crect class='f' x='5' y='10' width='2' height='2'/%3E%3Crect class='f' x='9' y='10' width='2' height='2'/%3E%3Crect x='12' y='12' width='3' height='3' fill='%23FF4D00'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1247,8 +1247,9 @@
     cursor: pointer;
     padding: 3px 6px;
     font-family: var(--font-pixel);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.1;
+    white-space: nowrap;
     color: #d6c8f5;
     background: #281a54;
   }
@@ -1560,6 +1561,33 @@
     grid-template-columns: 1fr 1.14fr;
     gap: 32px;
     align-items: start;
+  }
+
+  .proj-shot {
+    margin: 22px 0 0;
+    max-width: 720px;
+    background: var(--slot-bg);
+    padding: 6px;
+    box-shadow:
+      0 -3px 0 0 var(--border-outer),
+      0 3px 0 0 var(--border-outer),
+      -3px 0 0 0 var(--border-outer),
+      3px 0 0 0 var(--border-outer),
+      5px 6px 0 -1px var(--pixel-shadow);
+  }
+  .proj-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .proj-shot figcaption {
+    padding: 7px 6px 2px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #dfd3f7;
+  }
+  .proj-shot-tall {
+    max-width: 280px;
   }
 
   .result {
@@ -3109,13 +3137,13 @@
             </div>
 
             <!-- MÀN HÌNH 4: Ảnh dự án (390x693) -->
-            <div class="g-slide scr-shots" data-slide="3" role="tabpanel" aria-label="Màn hình 4: Ảnh dự án KocDemo và SubFlow AI">
+            <div class="g-slide scr-shots" data-slide="3" role="tabpanel" aria-label="Màn hình 4: Ảnh dự án Xưởng Video và SubFlow AI">
               <div class="shot-viewport">
-                <img class="shot-img active" id="shot-koc" src="assets/shot-kocdemo.jpg" alt="Ảnh màn hình dự án KocDemo" width="390" height="693" />
+                <img class="shot-img active" id="shot-xuong" src="assets/shot-xuongvideo.jpg" alt="Ảnh màn hình dự án Xưởng Video" width="390" height="693" />
                 <img class="shot-img" id="shot-sub" src="assets/shot-subflow.jpg" alt="Ảnh màn hình dự án SubFlow AI" width="390" height="693" />
               </div>
               <div class="shot-bar">
-                <button type="button" class="shot-tab" data-shot="0" aria-pressed="true" aria-label="Xem ảnh dự án KocDemo">KocDemo</button>
+                <button type="button" class="shot-tab" data-shot="0" aria-pressed="true" aria-label="Xem ảnh dự án Xưởng Video">Xưởng Video</button>
                 <button type="button" class="shot-tab" data-shot="1" aria-pressed="false" aria-label="Xem ảnh dự án SubFlow AI">SubFlow AI</button>
               </div>
             </div>
@@ -3154,56 +3182,109 @@
         <h2>Dự án</h2>
       </div>
       <div class="rows">
-        <!-- 1. Threads Video Maker -->
+        <!-- 1. Hệ thống Quản lý KOC & Đi mẫu -->
         <article class="row game-pop">
           <div class="row-summary-grid">
             <div>
               <div class="quest-title">
                 <span class="quest-sprite" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                    <rect x="2" y="3" width="12" height="10" fill="#ffd447"/>
-                    <rect x="4" y="5" width="8" height="6" fill="#211548"/>
-                    <rect x="7" y="6" width="2" height="4" fill="#ff69ad"/>
-                    <rect x="9" y="7" width="2" height="2" fill="#ff69ad"/>
+                    <rect x="3" y="2" width="10" height="12" fill="#ffe074"/>
+                    <rect x="5" y="4" width="6" height="2" fill="#211548"/>
+                    <rect x="5" y="7" width="6" height="2" fill="#ff69ad"/>
+                    <rect x="5" y="10" width="4" height="2" fill="#53f0c8"/>
                   </svg>
                 </span>
-                <h3>Threads Video Maker</h3>
+                <h3>Hệ thống Quản lý KOC &amp; Đi mẫu</h3>
               </div>
-              <p class="meta">Python, FastAPI, Playwright, Gemini API, Edge TTS, FFmpeg</p>
+              <p class="meta">Node.js, Fastify, SQLite, Docker, TikTok Shop API</p>
             </div>
             <div class="row-short">
-              <p>Dán một link bài Threads, vài phút sau có video TikTok hoàn chỉnh.</p>
+              <p>Web vận hành kho KOC và đi mẫu chạy 24/7 trên VPS cho 3 thương hiệu TMĐT trên cùng một bộ mã nguồn.</p>
             </div>
           </div>
-          <details class="proj-details" id="tvm-details">
+          <details class="proj-details" id="koc-ops-details">
             <summary>Xem chi tiết</summary>
             <div class="proj-body">
               <div class="tvm-detail-grid">
                 <div>
                   <p>
-                    Kênh TikTok dạng "drama mạng xã hội" phải làm video thủ công: chụp màn hình bài viết, chọn bình luận,
-                    thu giọng, ghép phụ đề. Tôi gom toàn bộ thành một công cụ có giao diện web, chạy trên máy tính,
-                    có cơ chế bản quyền theo máy để bán cho người khác dùng.
+                    Thay thế bảng tính rời rạc bằng hệ thống quản lý tập trung từ form KOC đăng ký đến khi đi đơn và theo dõi hoàn/hủy.
+                    Phân quyền 3 vai trò (Admin, Booker, Đi mẫu), lấy kho KOC làm dữ liệu gốc qua database trigger,
+                    hỗ trợ dán tin nhắn KOC tự tách địa chỉ và tự chia KOC chưa có người phụ trách theo lượt.
                   </p>
-                  <p class="result"><b>~30 phút → ~3 phút</b> cho mỗi video, phần lớn thời gian còn lại là máy tự chạy.</p>
+                  <p class="result"><b>3 site · 5.800+ KOC</b> vận hành thực tế trên Docker VPS, kèm 24 tệp kiểm thử tự động.</p>
                   <ul class="stack">
-                    <li>Python</li><li>FastAPI</li><li>Playwright</li><li>Gemini API</li><li>Edge TTS</li>
-                    <li>FFmpeg</li><li>HTML/CSS/JS</li><li>Git</li>
+                    <li>Node.js</li><li>Fastify</li><li>SQLite</li><li>Docker</li>
+                    <li>TikTok Shop API</li><li>Excel (xlsx)</li><li>HTML/CSS/JS</li>
                   </ul>
                 </div>
-                <ol class="pipeline" aria-label="Các bước công cụ tự chạy">
-                  <li><div><b>Đọc bài Threads</b><span>Lấy bài gốc, bình luận, số like, ảnh, GIF và video từ dữ liệu có sẵn trong trang, không cần đăng nhập.</span></div></li>
-                  <li><div><b>AI biên tập</b><span>Gemini chọn bình luận đáng xem nhất, viết lời đọc, câu tiêu đề và đánh dấu chỗ chèn meme.</span></div></li>
-                  <li><div><b>Giọng đọc 6 nhân vật</b><span>Đổi cao độ, tốc độ bằng FFmpeg; tự chuyển giọng dự phòng khi máy chủ giọng đọc lỗi.</span></div></li>
-                  <li><div><b>Dựng thẻ Threads</b><span>Thẻ giao diện tối giống thật, ảnh và video giữ đúng tỉ lệ gốc.</span></div></li>
-                  <li><div><b>Ghép video</b><span>Phụ đề chạy theo từng từ, thẻ trượt vào, meme phản ứng có tiếng, câu kết.</span></div></li>
+                <ol class="pipeline" aria-label="Các bước vận hành Hệ thống Quản lý KOC">
+                  <li><div><b>Tiếp nhận &amp; tách địa chỉ</b><span>Form đăng ký công khai và bộ phân tích tin nhắn tự tách tỉnh/xã, SĐT, kênh liên kết khi nhập đơn.</span></div></li>
+                  <li><div><b>Phân quyền 3 vai trò</b><span>Tách rõ quyền Admin, Booker và Đi mẫu; khóa đơn chưa có trong Kho và liên kết dữ liệu gốc bằng trigger SQLite.</span></div></li>
+                  <li><div><b>Tự chia KOC theo lượt</b><span>Bộ lập lịch tự phân bổ KOC chưa rõ người phụ trách theo lượt đều cho Booker đang hoạt động.</span></div></li>
+                  <li><div><b>Đi mẫu &amp; tích hợp vận đơn</b><span>Xuất đơn hàng loạt, theo dõi trạng thái giao/hoàn/hủy và đồng bộ API từ TikTok Shop.</span></div></li>
+                  <li><div><b>Migration &amp; sao lưu tự động</b><span>Tự động sao lưu database trước khi nâng cấp schema và cập nhật real-time trên giao diện nhân viên.</span></div></li>
                 </ol>
               </div>
             </div>
           </details>
         </article>
 
-        <!-- 2. Bot Chân Thật — Chatbot bán hàng Messenger (gộp từ 2 mục thành 1) -->
+        <!-- 2. Xưởng Video — Sản xuất & đăng Reels -->
+        <article class="row game-pop">
+          <div class="row-summary-grid">
+            <div>
+              <div class="quest-title">
+                <span class="quest-sprite" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="2" y="3" width="12" height="10" fill="#53f0c8"/>
+                    <rect x="4" y="5" width="8" height="6" fill="#211548"/>
+                    <rect x="5" y="7" width="2" height="2" fill="#ffd447"/>
+                    <rect x="9" y="7" width="2" height="2" fill="#ff69ad"/>
+                  </svg>
+                </span>
+                <h3>Xưởng Video — Sản xuất &amp; đăng Reels</h3>
+              </div>
+              <p class="meta">Python, FastAPI, FFmpeg, Playwright, Gemini, Claude, Docker</p>
+            </div>
+            <div class="row-short">
+              <p>Hệ thống dựng video dọc 4 định dạng, chấm điểm AI, duyệt bài và lập lịch đăng Reels cho nhiều Fanpage.</p>
+            </div>
+          </div>
+          <details class="proj-details" id="xuong-video-details">
+            <summary>Xem chi tiết</summary>
+            <div class="proj-body">
+              <div class="tvm-detail-grid">
+                <div>
+                  <p>
+                    Đóng gói trọn bộ quy trình tìm nguồn, dựng video dọc, duyệt nội dung và đăng bài theo khung giờ trong một container Docker.
+                    Mỗi Fanpage cấu hình riêng chủ đề, tỷ lệ nguồn, giọng đọc, watermark và chế độ duyệt;
+                    tích hợp ngăn plugin nhận kịch bản + ảnh sản phẩm từ n8n để trả video bán hàng tự động.
+                  </p>
+                  <p class="result"><b>4 kiểu video · 33 file test</b> mã hóa kho khóa API bằng AES-256-GCM, cô lập khóa theo từng Page.</p>
+                  <ul class="stack">
+                    <li>Python</li><li>FastAPI</li><li>FFmpeg</li><li>Playwright</li><li>faster-whisper</li>
+                    <li>Edge TTS</li><li>Gemini API</li><li>Claude API</li><li>Docker</li>
+                  </ul>
+                </div>
+                <ol class="pipeline" aria-label="Các bước vận hành Xưởng Video">
+                  <li><div><b>Cấu hình riêng từng Page</b><span>Chọn trọng số nguồn (tự viết, dịch, Threads, ảnh theo nhạc), giọng đọc, khung giờ đăng và khóa AI riêng.</span></div></li>
+                  <li><div><b>Dựng video &amp; ngăn n8n</b><span>Tạo clip dọc bằng FFmpeg/Playwright và mở API nhận kịch bản + ảnh sản phẩm trực tiếp từ workflow n8n.</span></div></li>
+                  <li><div><b>Tự chấm &amp; hàng chờ duyệt</b><span>AI tự chấm trước khi xếp hàng chờ; sửa caption sẽ tự chấm lại và giữ nguyên file video đã dựng.</span></div></li>
+                  <li><div><b>Lập lịch &amp; luồng đăng riêng</b><span>Luồng đăng chạy tách biệt theo khung giờ từng Page, có nút đăng ngay, dời lịch và cảnh báo lỗi qua Telegram.</span></div></li>
+                  <li><div><b>Bảo vệ khóa &amp; chế độ thử</b><span>Mã hóa AES-256-GCM toàn bộ khóa/token và tách chế độ xem thử ngoại tuyến dùng dữ liệu mẫu.</span></div></li>
+                </ol>
+              </div>
+              <figure class="proj-shot">
+                <img src="assets/preview-xuongvideo.jpg" alt="Giao diện bảng điều khiển Xưởng Video" width="1200" height="675" loading="lazy" decoding="async" />
+                <figcaption>Giao diện quản lý Xưởng Video (chạy chế độ xem thử ngoại tuyến với dữ liệu mẫu).</figcaption>
+              </figure>
+            </div>
+          </details>
+        </article>
+
+        <!-- 3. Bot Chân Thật — Chatbot bán hàng Messenger -->
         <article class="row game-pop">
           <div class="row-summary-grid">
             <div>
@@ -3253,7 +3334,56 @@
           </details>
         </article>
 
-        <!-- 3. SubFlow AI -->
+        <!-- 4. Threads Video Maker -->
+        <article class="row game-pop">
+          <div class="row-summary-grid">
+            <div>
+              <div class="quest-title">
+                <span class="quest-sprite" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="2" y="3" width="12" height="10" fill="#ffd447"/>
+                    <rect x="4" y="5" width="8" height="6" fill="#211548"/>
+                    <rect x="7" y="6" width="2" height="4" fill="#ff69ad"/>
+                    <rect x="9" y="7" width="2" height="2" fill="#ff69ad"/>
+                  </svg>
+                </span>
+                <h3>Threads Video Maker</h3>
+              </div>
+              <p class="meta">Python, FastAPI, Playwright, Gemini API, Edge TTS, FFmpeg</p>
+            </div>
+            <div class="row-short">
+              <p>Dán một link bài Threads, vài phút sau có video TikTok hoàn chỉnh.</p>
+            </div>
+          </div>
+          <details class="proj-details" id="tvm-details">
+            <summary>Xem chi tiết</summary>
+            <div class="proj-body">
+              <div class="tvm-detail-grid">
+                <div>
+                  <p>
+                    Kênh TikTok dạng "drama mạng xã hội" phải làm video thủ công: chụp màn hình bài viết, chọn bình luận,
+                    thu giọng, ghép phụ đề. Tôi gom toàn bộ thành một công cụ có giao diện web, chạy trên máy tính,
+                    có cơ chế bản quyền theo máy để bán cho người khác dùng.
+                  </p>
+                  <p class="result"><b>~30 phút → ~3 phút</b> cho mỗi video, phần lớn thời gian còn lại là máy tự chạy.</p>
+                  <ul class="stack">
+                    <li>Python</li><li>FastAPI</li><li>Playwright</li><li>Gemini API</li><li>Edge TTS</li>
+                    <li>FFmpeg</li><li>HTML/CSS/JS</li><li>Git</li>
+                  </ul>
+                </div>
+                <ol class="pipeline" aria-label="Các bước công cụ tự chạy">
+                  <li><div><b>Đọc bài Threads</b><span>Lấy bài gốc, bình luận, số like, ảnh, GIF và video từ dữ liệu có sẵn trong trang, không cần đăng nhập.</span></div></li>
+                  <li><div><b>AI biên tập</b><span>Gemini chọn bình luận đáng xem nhất, viết lời đọc, câu tiêu đề và đánh dấu chỗ chèn meme.</span></div></li>
+                  <li><div><b>Giọng đọc 6 nhân vật</b><span>Đổi cao độ, tốc độ bằng FFmpeg; tự chuyển giọng dự phòng khi máy chủ giọng đọc lỗi.</span></div></li>
+                  <li><div><b>Dựng thẻ Threads</b><span>Thẻ giao diện tối giống thật, ảnh và video giữ đúng tỉ lệ gốc.</span></div></li>
+                  <li><div><b>Ghép video</b><span>Phụ đề chạy theo từng từ, thẻ trượt vào, meme phản ứng có tiếng, câu kết.</span></div></li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- 5. SubFlow AI -->
         <article class="row game-pop">
           <div class="row-summary-grid">
             <div>
@@ -3299,61 +3429,14 @@
                   <li><div><b>Phát trực tiếp qua Docker</b><span>Hiển thị trình phát video đồng bộ phụ đề song ngữ theo thời gian thực trên VPS riêng.</span></div></li>
                 </ol>
               </div>
+              <figure class="proj-shot proj-shot-tall">
+                <img src="assets/shot-subflow.jpg" alt="Giao diện SubFlow AI chạy trên VPS" width="390" height="693" loading="lazy" decoding="async" />
+                <figcaption>Bản chạy thực tế: trình phát kèm phụ đề song ngữ và khóa thuật ngữ AI.</figcaption>
+              </figure>
             </div>
           </details>
         </article>
 
-        <!-- 4. KocDemo -->
-        <article class="row game-pop">
-          <div class="row-summary-grid">
-            <div>
-              <div class="quest-title">
-                <span class="quest-sprite" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                    <rect x="7" y="2" width="2" height="12" fill="#ffe074"/>
-                    <rect x="5" y="4" width="6" height="2" fill="#ffe074"/>
-                    <rect x="3" y="6" width="10" height="4" fill="#ff9be2"/>
-                    <rect x="5" y="10" width="6" height="2" fill="#ffe074"/>
-                  </svg>
-                </span>
-                <h3>KocDemo</h3>
-              </div>
-              <p class="meta">HTML, CSS, JavaScript, GitHub Pages</p>
-            </div>
-            <div class="row-short">
-              <p>Quy trình booking KOC cho shop thời trang: chấm điểm, chống trùng, nhắc follow-up và báo cáo tỷ lệ chốt.</p>
-            </div>
-          </div>
-          <details class="proj-details" id="koc-details">
-            <summary>Xem chi tiết</summary>
-            <div class="proj-body">
-              <div class="tvm-detail-grid">
-                <div>
-                  <p>
-                    Bản demo quy trình booking KOC cho shop thời trang: quản lý danh sách kênh, chấm điểm phù hợp trước khi nhắn,
-                    chống nhắn trùng kênh, nhắc follow-up, cảnh báo quá hạn đăng bài và đo hiệu quả theo nguồn tìm kiếm.
-                    Toàn bộ chạy trực tiếp trên trình duyệt để người xem thao tác thử ngay.
-                  </p>
-                  <p class="result"><b>1 file HTML/JS</b> chạy không cần máy chủ, quản lý đủ 8 trạng thái từ tìm kênh đến lên bài.</p>
-                  <ul class="stack">
-                    <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
-                  </ul>
-                  <div class="links">
-                    <a href="https://kophaihoang.github.io/KocDemo/" target="_blank" rel="noopener">Dùng thử</a>
-                    <a href="https://github.com/kophaihoang/KocDemo" target="_blank" rel="noopener">Mã nguồn</a>
-                  </div>
-                </div>
-                <ol class="pipeline" aria-label="Các bước quy trình KocDemo">
-                  <li><div><b>Chấm điểm &amp; chống trùng</b><span>Tính điểm KOC theo 4 tiêu chí có trọng số và tự cảnh báo nếu link kênh bị nhập trùng hoặc thiếu người phụ trách.</span></div></li>
-                  <li><div><b>Lọc việc cần làm theo ngày</b><span>Tự xếp danh sách KOC cần nhắn nhắc lại, sắp trễ hạn đăng bài hoặc cần chuyển trạng thái.</span></div></li>
-                  <li><div><b>Nhắc follow-up &amp; hạn đăng</b><span>Theo dõi số lần nhắn tối đa và tự tính hạn đăng bài sau khi KOC xác nhận nhận mẫu.</span></div></li>
-                  <li><div><b>Đo phễu &amp; tỷ lệ chốt</b><span>Thống kê tỷ lệ phản hồi, đồng ý, đăng đúng hạn và so sánh hiệu quả theo từng nguồn tìm KOC.</span></div></li>
-                  <li><div><b>Chạy tĩnh trên GitHub Pages</b><span>Đóng gói trọn bộ giao diện và logic vào 1 file duy nhất, nạp lại trang là quay về dữ liệu mẫu.</span></div></li>
-                </ol>
-              </div>
-            </div>
-          </details>
-        </article>
       </div>
     </div>
   </section>
@@ -3478,7 +3561,7 @@
                 <span class="inv-cell" title="Docker"><svg viewBox="0 0 16 16"><rect x="4" y="4" width="3" height="3" fill="#84fce0"/><rect x="8" y="4" width="3" height="3" fill="#84fce0"/><rect x="2" y="8" width="12" height="4" fill="#ffd4f2"/><rect x="4" y="12" width="8" height="2" fill="#84fce0"/></svg></span>
               </div>
             </div>
-            <p>Python, Playwright, FFmpeg, Gemini API, PostgreSQL, Supabase, Docker.</p>
+            <p>Python (FastAPI), Node.js (Fastify), n8n, Playwright, FFmpeg, Gemini / Claude API, PostgreSQL, SQLite, Supabase, Docker.</p>
           </div>
 
           <div class="skill-slot-card game-pop">
@@ -3742,10 +3825,13 @@
 
   const scheduleShotSwitch = () => {
     clearTimeout(shotTimer);
-    if (reducedMotion || isPausedByUser || currentSlide !== 3) return;
+    if (reducedMotion || isPausedByUser || currentSlide !== 3 || shotImgs.length < 2) return;
     shotTimer = setTimeout(() => {
-      if (currentSlide === 3 && !isPausedByUser) showShot(1);
-    }, 3000);
+      if (currentSlide === 3 && !isPausedByUser) {
+        showShot(currentShot + 1);
+        scheduleShotSwitch();
+      }
+    }, 2200);
   };
 
   const goToSlide = (idx) => {
