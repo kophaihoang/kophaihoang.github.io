@@ -1102,39 +1102,93 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 14px;
+    gap: 8px;
+    padding: 12px 10px 14px;
     background:
-      radial-gradient(circle at 50% 35%, rgba(255, 140, 200, 0.25) 0%, transparent 60%),
+      radial-gradient(circle at 50% 34%, rgba(255, 165, 215, 0.30) 0%, transparent 58%),
+      radial-gradient(circle at 50% 42%, rgba(255, 224, 116, 0.16) 0%, transparent 44%),
       linear-gradient(180deg, #1d1145 0%, #381e6b 65%, #66307f 100%);
   }
-  .start-emblem {
-    width: 44px;
-    height: 44px;
-    animation: petIdle 1.6s steps(2, end) infinite;
+  .start-avatar-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 4px 18px 0;
+    animation: stickerFloat 2.8s steps(3, end) infinite;
+  }
+  .start-avatar-stage::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 166px;
+    height: 166px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 116, 0.32) 0%, rgba(255, 105, 173, 0.14) 55%, transparent 72%);
+    pointer-events: none;
+  }
+  .start-sticker {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 210px;
+    width: auto;
+    max-width: 86%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 0 rgba(20, 10, 48, 0.55)) drop-shadow(0 0 14px rgba(255, 212, 71, 0.28));
+  }
+  .start-spark {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    animation: sparkPulse 1.6s steps(2, end) infinite;
+  }
+  .start-spark-a {
+    left: 6px;
+    top: 20px;
+    width: 18px;
+    height: 18px;
+  }
+  .start-spark-b {
+    right: 6px;
+    bottom: 24px;
+    width: 14px;
+    height: 14px;
+    animation-delay: 0.7s;
+  }
+  @keyframes stickerFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes sparkPulse {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.18); opacity: 0.6; }
   }
   .start-title {
     font-family: var(--font-pixel);
-    font-size: 36px;
-    line-height: 1.12;
+    font-size: 32px;
+    line-height: 1.08;
     color: #ffffff;
     text-shadow: 3px 3px 0 #190d3a, 0 0 16px rgba(255, 155, 226, 0.65);
   }
   .start-level {
     font-family: var(--font-pixel);
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.15;
-    padding: 5px 10px;
+    padding: 4px 10px;
     color: #ffe074;
     background: rgba(21, 12, 48, 0.85);
     box-shadow: 0 -2px 0 0 #8a70d6, 0 2px 0 0 #8a70d6, -2px 0 0 0 #8a70d6, 2px 0 0 0 #8a70d6;
   }
   .scr-start-btn {
-    margin-top: 8px;
+    margin-top: 4px;
     border: 0;
     cursor: pointer;
-    padding: 9px 18px;
+    padding: 8px 16px;
     font-family: var(--font-pixel);
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1;
     color: #21123d;
     background: #ffd447;
@@ -2053,6 +2107,366 @@
   }
 
   /* =========================================================
+     INTERACTIVE PEEKING PIXEL PUPPET BUDDY (BOTTOM-RIGHT)
+     ========================================================= */
+  .hoang-buddy {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 48;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  .hoang-buddy[data-state="hidden"] {
+    opacity: 0;
+  }
+  .hoang-buddy[data-state="tucked"] {
+    opacity: 0;
+  }
+
+  .buddy-actor {
+    position: relative;
+    pointer-events: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    width: 144px;
+    display: block;
+    transform-origin: 85% 100%;
+    transition: transform 440ms cubic-bezier(0.22, 1.32, 0.36, 1);
+    will-change: transform;
+  }
+  .hoang-buddy[data-state="hidden"] .buddy-actor,
+  .hoang-buddy[data-state="tucked"] .buddy-actor {
+    pointer-events: none;
+    transform: translate3d(140%, 28px, 0) rotate(14deg);
+  }
+  .hoang-buddy[data-state="scrolling"] .buddy-actor {
+    transform: translate3d(46%, 18px, 0) rotate(-10deg);
+  }
+  .hoang-buddy[data-state="peeking"] .buddy-actor {
+    transform: translate3d(10%, 4px, 0) rotate(-4deg);
+  }
+  .hoang-buddy[data-state="engaged"] .buddy-actor {
+    transform: translate3d(-12px, 4px, 0) rotate(0deg) scale(1.03);
+  }
+  .buddy-actor:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .buddy-puppet {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 286 / 500;
+    filter: url(#pixel-sticker-outline) drop-shadow(-4px 6px 0 var(--pixel-shadow));
+    animation: buddyBob 2.6s ease-in-out infinite;
+  }
+  .hoang-buddy[data-state="scrolling"] .buddy-puppet,
+  .hoang-buddy[data-state="hidden"] .buddy-puppet,
+  .hoang-buddy[data-state="tucked"] .buddy-puppet {
+    animation: none;
+  }
+
+  .puppet-img {
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .puppet-torso-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Real arm puppet hierarchy: Shoulder -> Upper Arm -> Elbow -> Forearm + Cuff -> Pixel Hand */
+  .puppet-upper {
+    position: absolute;
+    left: -22.028%;
+    top: 45.4%;
+    width: 31.119%;
+    z-index: 1;
+    transform-origin: 52.81% 20.42%;
+    transform: rotate(var(--arm-upper, 62deg));
+    transition: transform 320ms cubic-bezier(0.22, 1.32, 0.36, 1);
+  }
+  .puppet-upper-img {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .puppet-forearm {
+    position: absolute;
+    left: -3.371%;
+    top: 67.539%;
+    width: 101.124%;
+    z-index: 2;
+    transform-origin: 45.56% 18.06%;
+    transform: rotate(var(--arm-forearm, 96deg));
+    transition: transform 320ms cubic-bezier(0.22, 1.32, 0.36, 1);
+  }
+  .puppet-forearm-img {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .puppet-hand {
+    position: absolute;
+    left: 42.222%;
+    top: 86.806%;
+    width: 100%;
+    height: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .puppet-hand-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: auto;
+    transform: translateX(-50%);
+    display: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .hand-wave { width: 108%; }
+  .hand-cheer { width: 72%; }
+  .hand-heart { width: 88%; }
+
+  .hoang-buddy[data-pose="wave"] .hand-wave { display: block; }
+  .hoang-buddy[data-pose="cheer"] .hand-cheer { display: block; }
+  .hoang-buddy[data-pose="heart"] .hand-heart { display: block; }
+
+  /* Pose joint angles & rhythmic animations */
+  .hoang-buddy[data-state="scrolling"] {
+    --arm-upper: 28deg;
+    --arm-forearm: 36deg;
+  }
+  .hoang-buddy[data-state="peeking"][data-pose="wave"] .puppet-upper,
+  .hoang-buddy[data-state="engaged"][data-pose="wave"] .puppet-upper {
+    animation: puppetUpperWave 1.4s ease-in-out infinite;
+  }
+  .hoang-buddy[data-state="peeking"][data-pose="wave"] .puppet-forearm,
+  .hoang-buddy[data-state="engaged"][data-pose="wave"] .puppet-forearm {
+    animation: puppetForearmWave 0.85s ease-in-out infinite;
+  }
+  .hoang-buddy[data-state="engaged"][data-pose="wave"] .puppet-forearm {
+    animation-duration: 0.62s;
+  }
+
+  .hoang-buddy[data-state="peeking"][data-pose="cheer"] .puppet-upper,
+  .hoang-buddy[data-state="engaged"][data-pose="cheer"] .puppet-upper {
+    animation: puppetUpperCheer 0.9s steps(3, end) infinite;
+  }
+  .hoang-buddy[data-state="peeking"][data-pose="cheer"] .puppet-forearm,
+  .hoang-buddy[data-state="engaged"][data-pose="cheer"] .puppet-forearm {
+    animation: puppetForearmCheer 0.9s steps(3, end) infinite;
+  }
+
+  .hoang-buddy[data-state="peeking"][data-pose="heart"] .puppet-upper,
+  .hoang-buddy[data-state="engaged"][data-pose="heart"] .puppet-upper {
+    animation: puppetUpperHeart 1.8s ease-in-out infinite;
+  }
+  .hoang-buddy[data-state="peeking"][data-pose="heart"] .puppet-forearm,
+  .hoang-buddy[data-state="engaged"][data-pose="heart"] .puppet-forearm {
+    animation: puppetForearmHeart 1.8s ease-in-out infinite;
+  }
+
+  .buddy-fx-sparks {
+    position: absolute;
+    left: -18px;
+    top: -12px;
+    width: 28px;
+    height: 28px;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .hoang-buddy[data-state="peeking"] .buddy-fx-sparks,
+  .hoang-buddy[data-state="engaged"] .buddy-fx-sparks {
+    opacity: 1;
+    animation: sparkPulse 1.1s steps(2, end) infinite;
+  }
+
+  .buddy-bubble {
+    position: relative;
+    pointer-events: auto;
+    max-width: 236px;
+    margin-right: 16px;
+    margin-bottom: 14px;
+    padding: 10px 26px 10px 12px;
+    background: #fffbf6;
+    color: var(--text);
+    box-shadow:
+      0 -3px 0 0 var(--border-outer),
+      0 3px 0 0 var(--border-outer),
+      -3px 0 0 0 var(--border-outer),
+      3px 0 0 0 var(--border-outer),
+      5px 7px 0 -1px var(--pixel-shadow);
+    opacity: 0;
+    transform: translate3d(8px, 10px, 0) scale(0.92);
+    transform-origin: 82% 100%;
+    transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1.32, 0.36, 1);
+  }
+  html[data-theme="night"] .buddy-bubble {
+    background: #221748;
+  }
+  .buddy-bubble-tail {
+    position: absolute;
+    right: 26px;
+    bottom: -11px;
+    width: 18px;
+    height: 11px;
+    display: block;
+    pointer-events: none;
+  }
+  .buddy-bubble-tail .tail-fill { fill: #fffbf6; }
+  .buddy-bubble-tail .tail-edge { fill: var(--border-outer); }
+  html[data-theme="night"] .buddy-bubble-tail .tail-fill { fill: #221748; }
+
+  .hoang-buddy[data-state="peeking"] .buddy-bubble,
+  .hoang-buddy[data-state="engaged"] .buddy-bubble {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .hoang-buddy[data-state="scrolling"] .buddy-bubble,
+  .hoang-buddy[data-state="hidden"] .buddy-bubble,
+  .hoang-buddy[data-state="tucked"] .buddy-bubble {
+    pointer-events: none;
+  }
+
+  .buddy-msg {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.42;
+  }
+
+  .buddy-actions {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .hoang-buddy[data-state="engaged"] .buddy-actions {
+    display: flex;
+  }
+  .buddy-action-btn {
+    border: 0;
+    cursor: pointer;
+    padding: 4px 9px;
+    font-family: var(--font-pixel);
+    font-size: 17px;
+    line-height: 1.05;
+    color: #1c133c;
+    background: var(--gold);
+    box-shadow:
+      0 -2px 0 0 var(--border-outer),
+      0 2px 0 0 var(--border-outer),
+      -2px 0 0 0 var(--border-outer),
+      2px 0 0 0 var(--border-outer);
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .buddy-action-btn.alt {
+    background: var(--mint);
+  }
+  .buddy-action-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .buddy-tuck {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    font-size: 18px;
+    line-height: 1;
+    color: var(--muted);
+    background: transparent;
+  }
+  .buddy-tuck:hover {
+    color: var(--heading-card);
+  }
+
+  .buddy-restore {
+    position: fixed;
+    right: 0;
+    bottom: 18px;
+    z-index: 48;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    cursor: pointer;
+    padding: 7px 10px 7px 12px;
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    line-height: 1;
+    color: #1c133c;
+    background: var(--gold);
+    box-shadow:
+      0 -3px 0 0 var(--border-outer),
+      0 3px 0 0 var(--border-outer),
+      -3px 0 0 0 var(--border-outer),
+      4px 5px 0 -1px var(--pixel-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(110%, 0, 0);
+    transition: transform 240ms cubic-bezier(0.22, 1.32, 0.36, 1), opacity 180ms ease;
+  }
+  .buddy-restore.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @keyframes buddyBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes puppetUpperWave {
+    0%, 100% { transform: rotate(58deg); }
+    50% { transform: rotate(68deg); }
+  }
+  @keyframes puppetForearmWave {
+    0%, 100% { transform: rotate(84deg); }
+    50% { transform: rotate(110deg); }
+  }
+  @keyframes puppetUpperCheer {
+    0%, 100% { transform: rotate(70deg); }
+    50% { transform: rotate(78deg); }
+  }
+  @keyframes puppetForearmCheer {
+    0%, 100% { transform: rotate(86deg); }
+    50% { transform: rotate(96deg); }
+  }
+  @keyframes puppetUpperHeart {
+    0%, 100% { transform: rotate(52deg); }
+    50% { transform: rotate(58deg); }
+  }
+  @keyframes puppetForearmHeart {
+    0%, 100% { transform: rotate(100deg); }
+    50% { transform: rotate(108deg); }
+  }
+
+  /* =========================================================
      RESPONSIVE (Mobile-First Polish: Touch Targets >= 44px, Safe Areas, Balanced Grids)
      ========================================================= */
   @media (max-width: 880px) {
@@ -2134,6 +2548,13 @@
     .scr-chat { gap: 6px; }
     .chat-head { font-size: 16px; }
     .chat-msg { font-size: 11.5px; line-height: 1.35; padding: 5px 7px; }
+    .scr-start { gap: 5px; padding: 8px; }
+    .start-avatar-stage { padding: 2px 12px 0; }
+    .start-avatar-stage::before { width: 124px; height: 124px; }
+    .start-sticker { height: 144px; }
+    .start-title { font-size: 25px; }
+    .start-level { font-size: 16px; padding: 3px 8px; }
+    .scr-start-btn { font-size: 20px; padding: 7px 13px; margin-top: 2px; }
     .handheld-controls { margin-top: 10px; padding: 0 6px; }
 
     /* Content rhythm & tap targets */
@@ -2222,6 +2643,30 @@
       bottom: calc(16px + env(safe-area-inset-bottom));
       font-size: 14.5px;
     }
+
+    .hoang-buddy {
+      bottom: env(safe-area-inset-bottom);
+    }
+    .buddy-actor {
+      width: 108px;
+    }
+    .buddy-bubble {
+      max-width: 200px;
+      margin-right: 12px;
+      margin-bottom: 10px;
+      padding: 8px 22px 8px 10px;
+    }
+    .buddy-msg {
+      font-size: 12px;
+    }
+    .hoang-buddy[data-state="peeking"] .buddy-bubble {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(10px, 10px, 0) scale(0.9);
+    }
+    .buddy-restore {
+      bottom: calc(14px + env(safe-area-inset-bottom));
+    }
   }
 
   /* =========================================================
@@ -2248,8 +2693,13 @@
     .desk-cat-spark,
     .desk-hands,
     .desk-screen-glow,
-    .start-emblem,
+    .start-avatar-stage,
+    .start-spark,
     .scr-start-btn,
+    .buddy-puppet,
+    .puppet-upper,
+    .puppet-forearm,
+    .buddy-fx-sparks,
     .console-spark,
     .handheld,
     .led-dot,
@@ -2306,7 +2756,13 @@
     .inv-cell,
     .game-pop,
     .theme-switch,
-    .copy-toast { transition: none !important; }
+    .copy-toast,
+    .hoang-buddy,
+    .buddy-actor,
+    .puppet-upper,
+    .puppet-forearm,
+    .buddy-bubble,
+    .buddy-restore { transition: none !important; }
   }
 </style>
 </head>
@@ -2457,7 +2913,7 @@
         <div class="screen-bezel">
           <div class="game-screen" id="game-screen" title="Bấm vào màn hình để chuyển cảnh">
             <!-- MÀN HÌNH 1: Chat với AI -->
-            <div class="g-slide scr-chat active" data-slide="0" role="tabpanel" aria-label="Màn hình 1: Chat với AI">
+            <div class="g-slide scr-chat" data-slide="0" role="tabpanel" aria-label="Màn hình 1: Chat với AI">
               <div class="chat-head">
                 <span>AI PAIR · LOG</span>
                 <span>01/04</span>
@@ -2632,14 +3088,21 @@
               </svg>
             </div>
 
-            <!-- MÀN HÌNH 3: Màn hình mở đầu game -->
-            <div class="g-slide scr-start" data-slide="2" role="tabpanel" aria-label="Màn hình 3: Màn hình mở đầu game">
-              <svg class="start-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="7" y="1" width="2" height="14" fill="#ffe074"/>
-                <rect x="4" y="4" width="8" height="8" fill="#ff9be2"/>
-                <rect x="1" y="7" width="14" height="2" fill="#ffe074"/>
-                <rect x="6" y="6" width="4" height="4" fill="#ffffff"/>
-              </svg>
+            <!-- MÀN HÌNH 3: Màn hình mở đầu game (Mặc định) -->
+            <div class="g-slide scr-start active" data-slide="2" role="tabpanel" aria-label="Màn hình 3: Màn hình mở đầu game">
+              <div class="start-avatar-stage">
+                <svg class="start-spark start-spark-a" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="1" width="2" height="14" fill="#ffe074"/>
+                  <rect x="1" y="7" width="14" height="2" fill="#ffe074"/>
+                  <rect x="6" y="6" width="4" height="4" fill="#ffffff"/>
+                </svg>
+                <img class="start-sticker" src="assets/hoang-sticker.webp" alt="Ảnh chân dung Lê Việt Hoàng" width="378" height="528" decoding="async" />
+                <svg class="start-spark start-spark-b" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="2" width="2" height="12" fill="#84fce0"/>
+                  <rect x="2" y="7" width="12" height="2" fill="#ff9be2"/>
+                  <rect x="6" y="6" width="4" height="4" fill="#ffffff"/>
+                </svg>
+              </div>
               <div class="start-title">Lê Việt Hoàng</div>
               <div class="start-level">LEVEL: Sinh viên năm 4</div>
               <button type="button" class="scr-start-btn" id="scr-start-btn" aria-label="PRESS START để cuộn xuống phần Dự án">PRESS START</button>
@@ -2661,9 +3124,9 @@
 
         <!-- 4 Position Dots -->
         <div class="screen-dots" role="tablist" aria-label="Chọn màn hình trên máy game">
-          <button type="button" class="scr-dot" data-dot="0" aria-pressed="true" aria-label="Màn hình 1: Chat với AI"></button>
+          <button type="button" class="scr-dot" data-dot="0" aria-pressed="false" aria-label="Màn hình 1: Chat với AI"></button>
           <button type="button" class="scr-dot" data-dot="1" aria-pressed="false" aria-label="Màn hình 2: Nhân vật pixel"></button>
-          <button type="button" class="scr-dot" data-dot="2" aria-pressed="false" aria-label="Màn hình 3: Màn hình mở đầu"></button>
+          <button type="button" class="scr-dot" data-dot="2" aria-pressed="true" aria-label="Màn hình 3: Màn hình mở đầu"></button>
           <button type="button" class="scr-dot" data-dot="3" aria-pressed="false" aria-label="Màn hình 4: Ảnh dự án"></button>
         </div>
 
@@ -3061,6 +3524,77 @@
   </div>
 </footer>
 
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="pixel-sticker-outline" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha" result="hard-alpha">
+        <feFuncA type="discrete" tableValues="0 0 1 1 1"/>
+      </feComponentTransfer>
+      <feMorphology in="hard-alpha" operator="dilate" radius="3.2" result="w1"/>
+      <feFlood flood-color="#ffffff" result="wf"/>
+      <feComposite in="wf" in2="w1" operator="in" result="white-border"/>
+      <feMorphology in="w1" operator="dilate" radius="1.4" result="k1"/>
+      <feFlood flood-color="#211548" result="kf"/>
+      <feComposite in="kf" in2="k1" operator="in" result="dark-border"/>
+      <feMerge>
+        <feMergeNode in="dark-border"/>
+        <feMergeNode in="white-border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<aside class="hoang-buddy" id="hoang-buddy" data-state="hidden" data-pose="wave" aria-label="Nhân vật tương tác Lê Việt Hoàng">
+  <div class="buddy-bubble" id="buddy-bubble" role="status" aria-live="polite">
+    <button type="button" class="buddy-tuck" id="buddy-tuck" aria-label="Thu gọn nhân vật" title="Thu gọn">×</button>
+    <p class="buddy-msg" id="buddy-msg">Chào bạn! Đang xem dự án AI của mình đó!</p>
+    <div class="buddy-actions">
+      <button type="button" class="buddy-action-btn" id="buddy-top-btn">↑ Đầu trang</button>
+      <button type="button" class="buddy-action-btn alt" id="buddy-contact-btn">✉ Liên hệ</button>
+    </div>
+    <svg class="buddy-bubble-tail" viewBox="0 0 18 11" shape-rendering="crispEdges" aria-hidden="true">
+      <rect class="tail-fill" x="3" y="0" width="12" height="4"/>
+      <rect class="tail-edge" x="0" y="0" width="3" height="4"/>
+      <rect class="tail-edge" x="15" y="0" width="3" height="4"/>
+      <rect class="tail-fill" x="6" y="4" width="6" height="4"/>
+      <rect class="tail-edge" x="3" y="4" width="3" height="4"/>
+      <rect class="tail-edge" x="12" y="4" width="3" height="4"/>
+      <rect class="tail-edge" x="6" y="8" width="6" height="3"/>
+    </svg>
+  </div>
+  <button type="button" class="buddy-actor" id="buddy-actor" aria-label="Bấm để tương tác với Hoàng" title="Bấm để đổi động tác hoặc xem nút nhanh">
+    <span class="buddy-puppet" aria-hidden="true">
+      <span class="puppet-upper">
+        <img class="puppet-img puppet-upper-img" src="assets/hoang-arm-upper.webp" alt="" width="89" height="191" decoding="async" draggable="false" />
+        <span class="puppet-forearm">
+          <span class="puppet-hand">
+            <img class="puppet-img puppet-hand-img hand-wave" src="assets/hoang-hand-wave.png" alt="" width="54" height="70" decoding="async" draggable="false" />
+            <img class="puppet-img puppet-hand-img hand-cheer" src="assets/hoang-hand-cheer.png" alt="" width="36" height="74" decoding="async" draggable="false" />
+            <img class="puppet-img puppet-hand-img hand-heart" src="assets/hoang-hand-heart.png" alt="" width="44" height="78" decoding="async" draggable="false" />
+            <svg class="buddy-fx-sparks" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="2" y="5" width="2" height="2" fill="#ffe074"/>
+              <rect x="1" y="9" width="2" height="2" fill="#ff9be2"/>
+              <rect x="5" y="1" width="2" height="2" fill="#84fce0"/>
+            </svg>
+          </span>
+          <img class="puppet-img puppet-forearm-img" src="assets/hoang-arm-forearm.webp" alt="" width="90" height="144" decoding="async" draggable="false" />
+        </span>
+      </span>
+      <img class="puppet-img puppet-torso-img" src="assets/hoang-torso.webp" alt="" width="286" height="500" decoding="async" draggable="false" />
+    </span>
+  </button>
+</aside>
+
+<button type="button" class="buddy-restore" id="buddy-restore" aria-label="Hiện lại nhân vật Hoàng" title="Hiện lại Hoàng">
+  <svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="7" y="1" width="2" height="14" fill="#1c133c"/>
+    <rect x="1" y="7" width="14" height="2" fill="#1c133c"/>
+    <rect x="5" y="5" width="6" height="6" fill="#ff69ad"/>
+  </svg>
+  Hoàng
+</button>
+
 <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3138,7 +3672,7 @@
   const chatLines = Array.from(document.querySelectorAll('#chat-feed .chat-msg'));
   const fullChatTexts = chatLines.map((el) => el.querySelector('.chat-text').textContent);
 
-  let currentSlide = 0;
+  let currentSlide = 2;
   let currentShot = 0;
   let slideTimer = null;
   let shotTimer = null;
@@ -3199,6 +3733,7 @@
   };
 
   const stopAutoTimers = () => {
+    clearTimeout(slideTimer);
     clearInterval(slideTimer);
     clearTimeout(shotTimer);
     slideTimer = null;
@@ -3229,12 +3764,16 @@
     }
   };
 
-  const startAuto = () => {
+  const startAuto = (initialDelay = 6000) => {
     stopAutoTimers();
     if (reducedMotion || isPausedByUser) return;
-    slideTimer = setInterval(() => {
+    slideTimer = setTimeout(() => {
+      if (isPausedByUser) return;
       goToSlide(currentSlide + 1);
-    }, 6000);
+      slideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 6000);
+    }, initialDelay);
     if (currentSlide === 3) scheduleShotSwitch();
   };
 
@@ -3311,9 +3850,8 @@
     });
   }
 
-  // Kick off Screen 1 + auto-carousel (unless reduced motion)
-  playChatTyping();
-  startAuto();
+  // Kick off on Screen 3 (portrait + PRESS START) with an 8s initial hold before auto-carousel
+  startAuto(8000);
 
   // =========================================================
   // 3. SKILL SLOT HOTBAR + XP BAR + PIXEL FX
@@ -3665,6 +4203,194 @@
         showToast(kind === 'zalo' ? `✓ Đã copy SĐT: ${value} · Đang mở Zalo` : `✓ Đã copy email: ${value}`);
       });
     });
+  })();
+
+  // =========================================================
+  // INTERACTIVE PEEKING STICKER BUDDY (SCROLL + POSE + BUBBLE)
+  // =========================================================
+  (() => {
+    const buddy = document.getElementById('hoang-buddy');
+    const actor = document.getElementById('buddy-actor');
+    const msgEl = document.getElementById('buddy-msg');
+    const tuckBtn = document.getElementById('buddy-tuck');
+    const restoreBtn = document.getElementById('buddy-restore');
+    const topBtn = document.getElementById('buddy-top-btn');
+    const contactBtn = document.getElementById('buddy-contact-btn');
+    const heroEl = document.querySelector('header.hero');
+    const footerEl = document.querySelector('footer');
+    const sections = Array.from(document.querySelectorAll('main section.block'));
+    if (!buddy || !actor || !msgEl) return;
+
+    const poses = ['wave', 'cheer', 'heart'];
+    const clickLines = {
+      wave: 'Chào bạn nha! Kéo xuống xem thêm nhé!',
+      cheer: 'Mấy dự án này mình đều test chạy thật đó!',
+      heart: 'Cảm ơn đã ghé portfolio của Hoàng nha ♥'
+    };
+
+    let poseIdx = 0;
+    let isHovered = false;
+    let isClickedOpen = false;
+    let isTucked = false;
+    let isScrolling = false;
+    let settleTimer = null;
+    let rafPending = false;
+    let overrideMsg = '';
+    let overrideTimer = null;
+
+    const getSectionContext = () => {
+      const vh = window.innerHeight || 800;
+      if (footerEl && footerEl.getBoundingClientRect().top < vh * 0.78) {
+        return { msg: 'Cần người dựng tool AI? Nhắn Hoàng nhé!', pose: 'heart' };
+      }
+      if (sections[2] && sections[2].getBoundingClientRect().top < vh * 0.65) {
+        return { msg: 'Làm việc rõ bước, có bằng chứng mới nhận.', pose: 'cheer' };
+      }
+      if (sections[1] && sections[1].getBoundingClientRect().top < vh * 0.65) {
+        return { msg: 'Nền tảng TMĐT & dữ liệu ở trường nè.', pose: 'wave' };
+      }
+      if (sections[0] && sections[0].getBoundingClientRect().top < vh * 0.72) {
+        return { msg: 'Lấp ló chút! Bấm "Xem chi tiết" từng dự án nhé.', pose: 'wave' };
+      }
+      return { msg: 'Chào bạn! Mình là Hoàng đây.', pose: 'wave' };
+    };
+
+    const updateBuddyState = () => {
+      const heroHeight = heroEl ? heroEl.offsetHeight : 560;
+      const showThreshold = Math.max(240, heroHeight * 0.62);
+      const pastHero = window.scrollY > showThreshold;
+
+      if (!pastHero) {
+        isClickedOpen = false;
+        buddy.setAttribute('data-state', 'hidden');
+        if (restoreBtn) restoreBtn.classList.remove('show');
+        return;
+      }
+
+      if (isTucked) {
+        buddy.setAttribute('data-state', 'tucked');
+        if (restoreBtn) restoreBtn.classList.add('show');
+        return;
+      }
+      if (restoreBtn) restoreBtn.classList.remove('show');
+
+      const ctx = getSectionContext();
+      if (!overrideMsg) {
+        msgEl.textContent = ctx.msg;
+        if (!isClickedOpen && !isHovered) {
+          buddy.setAttribute('data-pose', ctx.pose);
+        }
+      }
+
+      if (isHovered || isClickedOpen) {
+        buddy.setAttribute('data-state', 'engaged');
+      } else if (isScrolling && !reducedMotion) {
+        buddy.setAttribute('data-state', 'scrolling');
+      } else {
+        buddy.setAttribute('data-state', 'peeking');
+      }
+    };
+
+    const onScroll = () => {
+      isScrolling = true;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        isScrolling = false;
+        updateBuddyState();
+      }, 360);
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          updateBuddyState();
+        });
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateBuddyState, { passive: true });
+
+    buddy.addEventListener('mouseenter', () => {
+      isHovered = true;
+      updateBuddyState();
+    });
+    buddy.addEventListener('mouseleave', () => {
+      isHovered = false;
+      updateBuddyState();
+    });
+    buddy.addEventListener('focusin', () => {
+      isHovered = true;
+      updateBuddyState();
+    });
+    buddy.addEventListener('focusout', (e) => {
+      if (!buddy.contains(e.relatedTarget)) {
+        isHovered = false;
+        updateBuddyState();
+      }
+    });
+
+    actor.addEventListener('click', (e) => {
+      isClickedOpen = true;
+      poseIdx = (poseIdx + 1) % poses.length;
+      const nextPose = poses[poseIdx];
+      buddy.setAttribute('data-pose', nextPose);
+
+      overrideMsg = clickLines[nextPose];
+      msgEl.textContent = overrideMsg;
+      clearTimeout(overrideTimer);
+      overrideTimer = setTimeout(() => {
+        overrideMsg = '';
+        updateBuddyState();
+      }, 3400);
+
+      if (!reducedMotion && window.__burstFX) {
+        const rect = actor.getBoundingClientRect();
+        const fxX = e.clientX || (rect.left + rect.width * 0.35);
+        const fxY = e.clientY || (rect.top + rect.height * 0.45);
+        window.__burstFX(fxX, fxY, 14);
+      }
+      updateBuddyState();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isClickedOpen && !buddy.contains(e.target)) {
+        isClickedOpen = false;
+        updateBuddyState();
+      }
+    });
+
+    if (tuckBtn) {
+      tuckBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isTucked = true;
+        isClickedOpen = false;
+        isHovered = false;
+        updateBuddyState();
+      });
+    }
+    if (restoreBtn) {
+      restoreBtn.addEventListener('click', () => {
+        isTucked = false;
+        isClickedOpen = true;
+        buddy.setAttribute('data-pose', 'wave');
+        updateBuddyState();
+      });
+    }
+    if (topBtn) {
+      topBtn.addEventListener('click', () => {
+        isClickedOpen = false;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    }
+    if (contactBtn) {
+      contactBtn.addEventListener('click', () => {
+        isClickedOpen = false;
+        if (footerEl) footerEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        updateBuddyState();
+      });
+    }
+
+    updateBuddyState();
   })();
 </script>
 </body>
